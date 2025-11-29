@@ -1,0 +1,20 @@
+<div *ngIf="car">
+  <h2>Edit Car</h2>
+  <form (ngSubmit)="updateCar()">
+    <input
+      type="text"
+      [(ngModel)]="car.ProductName"
+      name="ProductName"
+      placeholder="Product Name"
+    />
+    <input type="text" [(ngModel)]="car.Brand" name="Brand" placeholder="Brand" />
+    <input
+      type="number"
+      [(ngModel)]="car.Price"
+      name="Price"
+      placeholder="Price"
+      [ngModelOptions]="{ updateOn: 'blur' }"
+    />
+    <button type="submit">Update</button>
+  </form>
+</div>
